@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Judo App — Style Mockups</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background: #e9e7e3; color: #222; padding: 32px 16px 64px; }
+  h1 { text-align: center; font-size: 22px; margin-bottom: 6px; }
+  .sub { text-align: center; color: #666; font-size: 14px; margin-bottom: 28px; }
+  .row { display: flex; flex-wrap: wrap; gap: 36px; justify-content: center; }
+  .option { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+  .label { font-weight: 700; font-size: 18px; }
+  .label small { display: block; font-weight: 400; font-size: 13px; color: #666; text-align: center; margin-top: 2px; }
+
+  /* phone shell */
+  .phone { width: 320px; height: 640px; border-radius: 38px; border: 10px solid #111; overflow: hidden;
+           display: flex; flex-direction: column; background: var(--bg); color: var(--text); font-family: var(--font);
+           box-shadow: 0 18px 40px rgba(0,0,0,.25); position: relative; }
+  .top { padding: 18px 18px 10px; background: var(--headerBg); color: var(--headerText); }
+  .crumb { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; opacity: .75; }
+  .name { font-family: var(--titleFont); font-size: 28px; font-weight: var(--titleWeight); margin-top: 4px; line-height: 1.1; }
+  .kanji { font-size: 15px; opacity: .8; margin-top: 2px; }
+  .meaning { font-size: 13px; margin-top: 4px; opacity: .9; }
+  .content { flex: 1; padding: 14px 16px; overflow: hidden; display: flex; flex-direction: column; gap: 12px; }
+  .schem { background: var(--card); border-radius: var(--radius); border: var(--cardBorder); padding: 10px; }
+  .phase { display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 700; }
+  .pill { background: var(--accent); color: var(--accentText); padding: 3px 10px; border-radius: 999px; letter-spacing: .06em; text-transform: uppercase; font-size: 10px; }
+  .count { opacity: .7; }
+  svg.fig { display: block; width: 100%; height: 150px; }
+  .caption { font-size: 13px; line-height: 1.4; margin-top: 6px; }
+  .dots { display: flex; gap: 6px; justify-content: center; margin-top: 8px; }
+  .dots i { width: 7px; height: 7px; border-radius: 50%; background: var(--muted); }
+  .dots i.on { background: var(--accent); width: 18px; border-radius: 4px; }
+  .points { background: var(--card); border-radius: var(--radius); border: var(--cardBorder); padding: 10px 12px; font-size: 12.5px; line-height: 1.45; }
+  .points b { color: var(--accentStrong); }
+  .btn { background: var(--accent); color: var(--accentText); text-align: center; padding: 11px; border-radius: var(--radius); font-weight: 700; font-size: 14px; }
+  .nav { display: flex; justify-content: space-around; padding: 10px 6px 14px; background: var(--navBg); border-top: var(--navBorder); font-size: 10.5px; }
+  .nav div { display: flex; flex-direction: column; align-items: center; gap: 3px; opacity: .55; color: var(--navText); }
+  .nav div.on { opacity: 1; color: var(--accentStrong); font-weight: 700; }
+  .nav span { font-size: 17px; }
+
+  /* A — Clean Minimal */
+  .a { --bg:#f6f7f9; --text:#1b1f27; --font: system-ui, sans-serif; --titleFont: system-ui, sans-serif; --titleWeight:800;
+       --headerBg:#ffffff; --headerText:#1b1f27; --card:#ffffff; --cardBorder:1px solid #e3e6eb; --radius:14px;
+       --accent:#1f4fd1; --accentText:#fff; --accentStrong:#1f4fd1; --muted:#cfd5df; --navBg:#fff; --navBorder:1px solid #e3e6eb; --navText:#1b1f27;
+       --mat:#eef2f8; --uke:#ffffff; --ukeLine:#1b1f27; }
+  /* B — Traditional Dojo */
+  .b { --bg:#f3ead8; --text:#2a1d14; --font: Georgia, "Times New Roman", serif; --titleFont: Georgia, serif; --titleWeight:700;
+       --headerBg:#3b2516; --headerText:#f3ead8; --card:#fbf5e8; --cardBorder:1px solid #d9c6a3; --radius:6px;
+       --accent:#b3261e; --accentText:#fbf5e8; --accentStrong:#b3261e; --muted:#d9c6a3; --navBg:#3b2516; --navBorder:none; --navText:#f3ead8;
+       --mat:#e7d6b1; --uke:#ffffff; --ukeLine:#2a1d14; }
+  .b .top { border-bottom: 4px solid #b3261e; }
+  .b .nav div.on { color: #f0b9a4; }
+  /* C — Fight Night */
+  .c { --bg:#0e1014; --text:#eef0f4; --font: system-ui, sans-serif; --titleFont: "Arial Black", Impact, system-ui, sans-serif; --titleWeight:900;
+       --headerBg:linear-gradient(135deg,#0e1014 0%,#1b2233 100%); --headerText:#fff; --card:#171b23; --cardBorder:1px solid #262c38; --radius:12px;
+       --accent:#f5b300; --accentText:#0e1014; --accentStrong:#f5b300; --muted:#333a48; --navBg:#0b0d10; --navBorder:1px solid #20252f; --navText:#eef0f4;
+       --mat:#1c222d; --uke:#eef0f4; --ukeLine:#eef0f4; }
+  .c .name { text-transform: uppercase; letter-spacing: .02em; }
+</style>
+</head>
+<body>
+<h1>Pick a style, consigliere</h1>
+<p class="sub">Same screen in three looks: Osoto-gari, frame 2 of 5 (Kuzushi). Swipe left/right in the real app.</p>
+
+<div class="row" id="row"></div>
+
+<template id="screen">
+  <div class="phone">
+    <div class="top">
+      <div class="crumb">Ashi-waza · Gokyo 1 · #5</div>
+      <div class="name">Ōsoto-gari</div>
+      <div class="kanji">大外刈 · "oh-so-toh ga-ree"</div>
+      <div class="meaning">Major outer reap</div>
+    </div>
+    <div class="content">
+      <div class="schem">
+        <div class="phase"><span class="pill">Kuzushi</span><span class="count">2 / 5</span></div>
+        <svg class="fig" viewBox="0 0 200 170">
+          <rect x="0" y="146" width="200" height="24" fill="var(--mat)"/>
+          <!-- uke (white) leaning back onto right heel -->
+          <g stroke="var(--ukeLine)" stroke-width="3" stroke-linecap="round" fill="none">
+            <circle cx="128" cy="34" r="11" fill="var(--uke)"/>
+            <line x1="125" y1="45" x2="120" y2="92"/>
+            <line x1="120" y1="92" x2="112" y2="120"/><line x1="112" y1="120" x2="110" y2="146"/>
+            <line x1="120" y1="92" x2="136" y2="118"/><line x1="136" y1="118" x2="142" y2="146"/>
+            <line x1="124" y1="55" x2="108" y2="72"/><line x1="108" y1="72" x2="96" y2="64"/>
+          </g>
+          <!-- tori (blue) stepping in, pulling -->
+          <g stroke="#1f4fd1" stroke-width="4" stroke-linecap="round" fill="none">
+            <circle cx="92" cy="40" r="11" fill="#1f4fd1"/>
+            <line x1="90" y1="51" x2="86" y2="94"/>
+            <line x1="86" y1="94" x2="96" y2="120"/><line x1="96" y1="120" x2="104" y2="146"/>
+            <line x1="86" y1="94" x2="70" y2="120"/><line x1="70" y1="120" x2="62" y2="146"/>
+            <line x1="90" y1="60" x2="108" y2="52"/><line x1="108" y1="52" x2="122" y2="48"/>
+            <line x1="89" y1="62" x2="74" y2="78"/><line x1="74" y1="78" x2="84" y2="88"/>
+          </g>
+          <!-- arrows -->
+          <g stroke="var(--accent)" stroke-width="3" fill="var(--accent)">
+            <line x1="148" y1="40" x2="168" y2="62"/><polygon points="172,66 160,62 168,54"/>
+            <line x1="150" y1="138" x2="172" y2="138"/><polygon points="178,138 170,133 170,143"/>
+          </g>
+          <text x="152" y="30" font-size="9" fill="var(--text)" font-family="system-ui">push back</text>
+          <text x="146" y="130" font-size="9" fill="var(--text)" font-family="system-ui">weight → heel</text>
+        </svg>
+        <div class="caption">Step in beside uke's right foot. Pull the sleeve down to your hip and drive the lapel up and back, so uke's weight sits on their right heel.</div>
+        <div class="dots"><i></i><i class="on"></i><i></i><i></i><i></i></div>
+      </div>
+      <div class="points"><b>Common mistake:</b> reaping before uke's weight is on the heel. No kuzushi, no throw.</div>
+      <div class="btn">Quiz me on this</div>
+    </div>
+    <div class="nav">
+      <div class="on"><span>📖</span>Learn</div>
+      <div><span>🧠</span>Study</div>
+      <div><span>🥋</span>Train</div>
+      <div><span>⏳</span>History</div>
+    </div>
+  </div>
+</template>
+
+<script>
+  const opts = [
+    ["a","A · Clean Minimal","Light, modern, easy to read on the mat"],
+    ["b","B · Traditional Dojo","Wood, paper and red, like the Kodokan"],
+    ["c","C · Fight Night","Dark and bold, competition energy"]
+  ];
+  const row = document.getElementById('row'), tpl = document.getElementById('screen');
+  for (const [cls, title, desc] of opts) {
+    const wrap = document.createElement('div'); wrap.className = 'option';
+    const lab = document.createElement('div'); lab.className = 'label'; lab.innerHTML = title + '<small>' + desc + '</small>';
+    const phone = tpl.content.firstElementChild.cloneNode(true); phone.classList.add(cls);
+    wrap.append(lab, phone); row.append(wrap);
+  }
+</script>
+</body>
+</html>
