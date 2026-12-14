@@ -1,0 +1,90 @@
+export type TermCategory = 'dojo' | 'referee' | 'scoring' | 'etiquette' | 'body' | 'principle';
+export const TERM_CATEGORIES: TermCategory[] = ['dojo', 'referee', 'scoring', 'etiquette', 'body', 'principle'];
+export const TERM_CATEGORY_LABEL: Record<TermCategory, string> = {
+  dojo: 'Dojo & training', referee: 'Referee calls', scoring: 'Scores & penalties',
+  etiquette: 'Etiquette', body: 'Body & positions', principle: 'Principles',
+};
+
+export interface Term { id: string; term: string; kanji?: string; meaning: string; category: TermCategory }
+
+const x = (id: string, term: string, kanji: string, meaning: string, category: TermCategory): Term => ({ id, term, kanji, meaning, category });
+
+export const terms: Term[] = [
+  // dojo & training
+  x('dojo', 'Dōjō', '道場', 'Training hall — literally "place of the way".', 'dojo'),
+  x('judo', 'Jūdō', '柔道', '"The gentle way." Founded by Jigoro Kano in 1882.', 'dojo'),
+  x('judoka', 'Jūdōka', '柔道家', 'A person who practises judo.', 'dojo'),
+  x('judogi', 'Jūdōgi', '柔道着', 'The judo uniform: jacket (uwagi), trousers (zubon) and belt.', 'dojo'),
+  x('obi', 'Obi', '帯', 'Belt. Its colour shows grade.', 'dojo'),
+  x('tatami', 'Tatami', '畳', 'The mats you train on.', 'dojo'),
+  x('sensei', 'Sensei', '先生', 'Teacher.', 'dojo'),
+  x('senpai', 'Senpai', '先輩', 'Senior student.', 'dojo'),
+  x('kohai', 'Kōhai', '後輩', 'Junior student.', 'dojo'),
+  x('tori', 'Tori', '取り', 'The person who performs the technique.', 'dojo'),
+  x('uke', 'Uke', '受け', 'The person who receives the technique (and is thrown).', 'dojo'),
+  x('randori', 'Randori', '乱取り', 'Free practice / sparring.', 'dojo'),
+  x('uchikomi', 'Uchikomi', '打ち込み', 'Repetition entry practice — fitting in without throwing.', 'dojo'),
+  x('nagekomi', 'Nagekomi', '投げ込み', 'Repetition throwing practice.', 'dojo'),
+  x('kata', 'Kata', '形', 'Pre-arranged forms that preserve the principles of techniques.', 'dojo'),
+  x('shiai', 'Shiai', '試合', 'Contest / competition.', 'dojo'),
+  x('ukemi', 'Ukemi', '受身', 'Breakfalls — the art of falling safely.', 'dojo'),
+  x('mae-ukemi', 'Mae-ukemi', '前受身', 'Forward breakfall.', 'dojo'),
+  x('ushiro-ukemi', 'Ushiro-ukemi', '後受身', 'Backward breakfall.', 'dojo'),
+  x('yoko-ukemi', 'Yoko-ukemi', '横受身', 'Side breakfall.', 'dojo'),
+  x('zenpo-kaiten-ukemi', 'Zenpō-kaiten-ukemi', '前方回転受身', 'Forward rolling breakfall.', 'dojo'),
+  x('nage-waza', 'Nage-waza', '投技', 'Throwing techniques.', 'dojo'),
+  x('katame-waza', 'Katame-waza', '固技', 'Grappling techniques: pins, strangles and armlocks.', 'dojo'),
+  x('ne-waza', 'Ne-waza', '寝技', 'Groundwork.', 'dojo'),
+  x('tachi-waza', 'Tachi-waza', '立技', 'Standing techniques.', 'dojo'),
+  x('gokyo', 'Gokyō', '五教', 'The Kodokan\'s 40 classic throws in five groups of eight.', 'dojo'),
+  x('kumikata', 'Kumikata', '組み方', 'Gripping methods.', 'dojo'),
+  x('maitta', 'Maitta', '参った', '"I give up" — submission. Tapping twice does the same.', 'dojo'),
+  // referee
+  x('hajime', 'Hajime', '始め', 'Begin.', 'referee'),
+  x('matte', 'Matte', '待て', 'Wait / stop — fighters return to their marks.', 'referee'),
+  x('sono-mama', 'Sono-mama', 'そのまま', 'Freeze — don\'t move.', 'referee'),
+  x('yoshi', 'Yoshi', 'よし', 'Continue (after sono-mama).', 'referee'),
+  x('sore-made', 'Sore-made', 'それまで', 'That is all — end of the contest.', 'referee'),
+  x('osaekomi', 'Osaekomi', '抑え込み', 'Hold is on — the timer starts.', 'referee'),
+  x('toketa', 'Toketa', '解けた', 'Hold broken — timer stops.', 'referee'),
+  x('hantei', 'Hantei', '判定', 'Decision (by judges).', 'referee'),
+  x('golden-score', 'Golden score', '', 'Extra time: the first score or penalty decides the contest.', 'referee'),
+  // scoring
+  x('ippon', 'Ippon', '一本', 'Full point — wins the contest.', 'scoring'),
+  x('waza-ari', 'Waza-ari', '技あり', 'Half point. Two waza-ari make ippon (waza-ari-awasete-ippon).', 'scoring'),
+  x('waza-ari-awasete-ippon', 'Waza-ari-awasete-ippon', '技あり合わせて一本', 'Two waza-ari combine to make ippon.', 'scoring'),
+  x('yuko', 'Yūkō', '有効', 'Former smaller score, removed from IJF rules in 2017.', 'scoring'),
+  x('shido', 'Shido', '指導', 'Minor penalty. Three shido = hansoku-make.', 'scoring'),
+  x('hansoku-make', 'Hansoku-make', '反則負け', 'Disqualification.', 'scoring'),
+  // etiquette
+  x('rei', 'Rei', '礼', 'Bow — respect.', 'etiquette'),
+  x('ritsurei', 'Ritsurei', '立礼', 'Standing bow.', 'etiquette'),
+  x('zarei', 'Zarei', '座礼', 'Kneeling bow.', 'etiquette'),
+  x('seiza', 'Seiza', '正座', 'Formal kneeling posture.', 'etiquette'),
+  x('anza', 'Anza', '安座', 'Cross-legged sitting.', 'etiquette'),
+  x('shomen', 'Shōmen', '正面', 'Front of the dojo; you bow toward it when entering.', 'etiquette'),
+  x('onegaishimasu', 'Onegaishimasu', 'お願いします', '"Please" — said to your partner before practising.', 'etiquette'),
+  x('arigato-gozaimashita', 'Arigatō gozaimashita', 'ありがとうございました', '"Thank you very much" — said after practice.', 'etiquette'),
+  // body & positions
+  x('shizentai', 'Shizentai', '自然体', 'Natural standing posture.', 'body'),
+  x('jigotai', 'Jigotai', '自護体', 'Defensive posture — wide stance, low hips.', 'body'),
+  x('migi', 'Migi', '右', 'Right.', 'body'),
+  x('hidari', 'Hidari', '左', 'Left.', 'body'),
+  x('ashi', 'Ashi', '足', 'Foot / leg.', 'body'),
+  x('te', 'Te', '手', 'Hand.', 'body'),
+  x('koshi', 'Koshi', '腰', 'Hip.', 'body'),
+  x('ude', 'Ude', '腕', 'Arm.', 'body'),
+  x('eri', 'Eri', '襟', 'Collar / lapel.', 'body'),
+  x('sode', 'Sode', '袖', 'Sleeve.', 'body'),
+  x('tsugi-ashi', 'Tsugi-ashi', '継ぎ足', 'Following-foot step — feet never cross.', 'body'),
+  x('ayumi-ashi', 'Ayumi-ashi', '歩み足', 'Normal walking step.', 'body'),
+  x('tai-sabaki', 'Tai-sabaki', '体捌き', 'Body turning / movement.', 'body'),
+  // principles
+  x('kuzushi', 'Kuzushi', '崩し', 'Breaking your opponent\'s balance.', 'principle'),
+  x('tsukuri', 'Tsukuri', '作り', 'Fitting in — getting your body into position.', 'principle'),
+  x('kake', 'Kake', '掛け', 'Execution of the throw.', 'principle'),
+  x('happo-no-kuzushi', 'Happō-no-kuzushi', '八方の崩し', 'The eight directions of breaking balance.', 'principle'),
+  x('seiryoku-zenyo', 'Seiryoku-zen\'yō', '精力善用', 'Maximum efficiency with minimum effort — Kano\'s first principle.', 'principle'),
+  x('jita-kyoei', 'Jita-kyōei', '自他共栄', 'Mutual welfare and benefit — Kano\'s second principle.', 'principle'),
+  x('ju-no-ri', 'Jū-no-ri', '柔の理', 'The principle of gentleness: give way to overcome strength.', 'principle'),
+];
