@@ -1,4 +1,5 @@
 import { render } from 'preact';
 import './theme.css';
+import { App } from './App';
 
-render(<h1>Judo Dojo</h1>, document.getElementById('app')!);
+render(<App />, document.getElementById('app')!);
