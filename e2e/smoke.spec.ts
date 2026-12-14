@@ -25,6 +25,7 @@ test('study: answer one question', async ({ page }) => {
   await page.getByRole('button', { name: 'Start session' }).click();
   await page.locator('.choice').first().click();
   await expect(page.locator('.choice.right')).toHaveCount(1);
+  await page.getByRole('button', { name: /Next|Got it/ }).click();
   const cards = await page.evaluate(() => localStorage.getItem('judo:v1:cards'));
   expect(Object.keys(JSON.parse(cards!)).length).toBe(1);
 });

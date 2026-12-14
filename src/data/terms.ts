@@ -48,7 +48,7 @@ export const terms: Term[] = [
   x('osaekomi', 'Osaekomi', '抑え込み', 'Hold is on — the timer starts.', 'referee'),
   x('toketa', 'Toketa', '解けた', 'Hold broken — timer stops.', 'referee'),
   x('hantei', 'Hantei', '判定', 'Decision (by judges).', 'referee'),
-  x('golden-score', 'Golden score', '', 'Extra time: the first score or penalty decides the contest.', 'referee'),
+  x('golden-score', 'Golden score', '', 'Extra time with no limit: the first score wins (or a disqualification ends it).', 'referee'),
   // scoring
   x('ippon', 'Ippon', '一本', 'Full point — wins the contest.', 'scoring'),
   x('waza-ari', 'Waza-ari', '技あり', 'Half point. Two waza-ari make ippon (waza-ari-awasete-ippon).', 'scoring'),

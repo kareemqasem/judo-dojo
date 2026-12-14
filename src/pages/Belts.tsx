@@ -5,14 +5,15 @@ import { progress, type Belt } from '../lib/belt';
 import { useStored } from '../lib/useStored';
 import { searchItems } from '../lib/search';
 import { Header } from '../components/Layout';
+import { cleanBelts } from '../lib/sanitize';
 
 export function Belts() {
   const [belts, setBelts] = useStored<Belt[]>('belts', defaultSyllabus);
   const [doneArr, setDoneArr] = useStored<string[]>('belt-done', []);
   const [open, setOpen] = useState<string | null>(null);
   const [adding, setAdding] = useState('');
-  const list = Array.isArray(belts) ? belts : defaultSyllabus;
-  const done = new Set(Array.isArray(doneArr) ? doneArr : []);
+  const list = cleanBelts(belts);
+  const done = new Set(Array.isArray(doneArr) ? doneArr.filter(x => typeof x === 'string') : []);
   const toggle = (id: string) => { const s = new Set(done); s.has(id) ? s.delete(id) : s.add(id); setDoneArr([...s]); };
   const update = (b: Belt) => setBelts(list.map(x => (x.id === b.id ? b : x)));
   return (

@@ -37,7 +37,7 @@ button { font: inherit; }
 .row .tag { font-size: 11px; color: var(--red); white-space: nowrap; }
 .btn { display: block; width: 100%; text-align: center; background: var(--red); color: var(--card); border: none; border-radius: var(--radius); padding: 13px; font-weight: 700; font-family: var(--serif); font-size: 16px; text-decoration: none; cursor: pointer; }
 .btn.ghost { background: transparent; color: var(--red); border: 1.5px solid var(--red); }
-textarea, input[type=text], input[type=url], input[type=date] { width: 100%; padding: 10px 12px; font: inherit; font-size: 15px; border: 1px solid var(--line); border-radius: var(--radius); background: #fffdf7; color: var(--ink); }
+textarea, input[type=text], input[type=url], input[type=date] { width: 100%; padding: 10px 12px; font: inherit; font-size: 16px; border: 1px solid var(--line); border-radius: var(--radius); background: #fffdf7; color: var(--ink); }
 textarea { min-height: 84px; resize: vertical; }
 label.fl { display: block; font-size: 13px; font-weight: 700; margin: 8px 0 4px; }
 .empty { text-align: center; color: var(--muted); padding: 24px; font-family: var(--serif); }

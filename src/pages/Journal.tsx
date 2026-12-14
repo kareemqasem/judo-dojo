@@ -4,13 +4,14 @@ import { addEntry, boostReview, localDate, type Entry } from '../lib/journal';
 import { loadCards, saveCards } from '../lib/cards';
 import { searchItems } from '../lib/search';
 import { useStored } from '../lib/useStored';
+import { cleanEntries } from '../lib/sanitize';
 import { Header } from '../components/Layout';
 
 const blank = (): Entry => ({ id: String(Date.now()), date: localDate(new Date()), drilled: '', randori: '', corrections: '', techniqueIds: [] });
 
 export function Journal() {
   const [stored, setEntries] = useStored<Entry[]>('journal', []);
-  const entries = Array.isArray(stored) ? stored : [];
+  const entries = cleanEntries(stored);
   const [draft, setDraft] = useState<Entry | null>(null);
   const [find, setFind] = useState('');
   const [saved, setSaved] = useState('');

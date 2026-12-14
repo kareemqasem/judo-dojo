@@ -2,11 +2,13 @@ import { useRef, useState } from 'preact/hooks';
 import { schematics, PHASE_LABEL } from '../data/schematics';
 import { Body, ArrowMark, FeetView, ukeGi, type GiColor } from './Figure';
 import { useStored } from '../lib/useStored';
+import { cleanGi } from '../lib/sanitize';
 
 export function SchematicViewer({ techniqueId }: { techniqueId: string }) {
   const frames = schematics[techniqueId];
   const [i, setI] = useState(0);
-  const [gi, setGi] = useStored<GiColor>('gi', 'black');
+  const [giRaw, setGi] = useStored<GiColor>('gi', 'black');
+  const gi = cleanGi(giRaw);
   const track = useRef<HTMLDivElement>(null);
   if (!frames) return null;
   const goTo = (n: number) => {

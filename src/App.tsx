@@ -9,12 +9,13 @@ import { Journal } from './pages/Journal';
 import { History } from './pages/History';
 import { Culture } from './pages/Culture';
 import { Home } from './pages/Home';
+import { ErrorBoundary } from './components/ErrorBoundary';
 
 export function App() {
   const [page, a, ...rest] = useRoute();
   let view;
   switch (page) {
-    case 'technique': view = <TechniqueDetail id={a ?? ''} />; break;
+    case 'technique': view = <TechniqueDetail key={a} id={a ?? ''} />; break;
     case 'study': view = <Study key={location.hash} techniqueId={a === 'technique' ? rest[0] : undefined} />; break;
     case 'train': case 'journal': view = <Journal />; break;
     case 'history': view = <History />; break;
@@ -24,5 +25,5 @@ export function App() {
     case 'library': view = <Library />; break;
     default: view = <Home />;
   }
-  return <Layout route={page}>{view}</Layout>;
+  return <Layout route={page}><ErrorBoundary key={location.hash}>{view}</ErrorBoundary></Layout>;
 }
