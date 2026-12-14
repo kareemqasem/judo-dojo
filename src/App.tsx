@@ -4,6 +4,7 @@ import { Library } from './pages/Library';
 import { TechniqueDetail } from './pages/TechniqueDetail';
 import { Terms } from './pages/Terms';
 import { Study } from './pages/Study';
+import { Belts } from './pages/Belts';
 
 export function App() {
   const [page, a, ...rest] = useRoute();
@@ -11,6 +12,7 @@ export function App() {
   switch (page) {
     case 'technique': view = <TechniqueDetail id={a ?? ''} />; break;
     case 'study': view = <Study key={location.hash} techniqueId={a === 'technique' ? rest[0] : undefined} />; break;
+    case 'belts': view = <Belts />; break;
     case 'terms': view = <Terms />; break;
     default: view = <Library />;
   }
