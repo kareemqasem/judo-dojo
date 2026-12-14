@@ -87,3 +87,11 @@ label.fl { display: block; font-size: 13px; font-weight: 700; margin: 8px 0 4px;
 .req a { color: var(--ink); }
 .req .x { background: none; border: none; color: var(--muted); font-size: 14px; padding: 4px 8px; cursor: pointer; }
 .belt-body input[type=text] { margin-top: 10px; }
+
+.linkcard { display: flex; flex-direction: column; text-decoration: none; color: var(--ink); }
+.linkcard b { font-family: var(--serif); font-size: 17px; }
+.linkcard small { color: var(--muted); font-size: 13.5px; margin-top: 2px; }
+.entry-head { display: flex; justify-content: space-between; align-items: center; font-family: var(--serif); font-size: 16px; }
+.entry p { white-space: pre-wrap; overflow-wrap: anywhere; }
+.entry .x { background: none; border: none; color: var(--muted); padding: 4px 8px; cursor: pointer; }
+a.chip { text-decoration: none; }
