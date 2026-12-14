@@ -1,0 +1,10 @@
+:root {
+  --wood: #3b2516; --paper: #f3ead8; --card: #fbf5e8; --line: #d9c6a3;
+  --red: #b3261e; --ink: #2a1d14; --muted: #7a6650; --radius: 6px;
+  --serif: Georgia, 'Times New Roman', serif;
+  --sans: system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: var(--paper); color: var(--ink); font-family: var(--sans); -webkit-tap-highlight-color: transparent; }
+h1, h2, h3, .serif { font-family: var(--serif); }
+button { font: inherit; }
