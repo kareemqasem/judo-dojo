@@ -9,6 +9,7 @@ import { Journal } from './pages/Journal';
 import { History } from './pages/History';
 import { Culture } from './pages/Culture';
 import { Home } from './pages/Home';
+import { Settings } from './pages/Settings';
 import { ErrorBoundary } from './components/ErrorBoundary';
 
 export function App() {
@@ -22,6 +23,7 @@ export function App() {
     case 'culture': view = <Culture />; break;
     case 'belts': view = <Belts />; break;
     case 'terms': view = <Terms />; break;
+    case 'settings': view = <Settings />; break;
     case 'library': view = <Library />; break;
     default: view = <Home />;
   }

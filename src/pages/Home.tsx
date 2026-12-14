@@ -28,6 +28,7 @@ export function Home() {
             <a class="tile" href={t.href}><span class="ti">{t.icon}</span><b>{t.title}</b><small>{t.sub}</small></a>
           ))}
         </div>
+        <a class="card linkcard" href="#/settings"><b>💾 Backup & Restore</b><small>Save a copy of your journal and progress ›</small></a>
       </div>
     </>
   );

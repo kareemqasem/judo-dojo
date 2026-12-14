@@ -115,3 +115,7 @@ a.chip { text-decoration: none; }
 .tile b { font-family: var(--serif); font-size: 16px; line-height: 1.2; }
 .tile small { color: var(--muted); font-size: 12.5px; line-height: 1.35; }
 .due { border-color: var(--red); background: #f7e4de; }
+
+.confirm { margin-top: 12px; padding: 12px; border: 1.5px solid var(--red); border-radius: var(--radius); background: #f7e4de; }
+.err { color: var(--red); font-weight: 700; font-size: 14.5px; }
+input[type=file] { font-size: 15px; width: 100%; }

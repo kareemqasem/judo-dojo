@@ -1,7 +1,7 @@
 import type { ComponentChildren } from 'preact';
 
 const TABS = [
-  { path: 'home', label: 'Learn', icon: '📖', match: ['home', 'library', 'technique', 'terms', 'culture'] },
+  { path: 'home', label: 'Learn', icon: '📖', match: ['home', 'library', 'technique', 'terms', 'culture', 'settings'] },
   { path: 'study', label: 'Study', icon: '🧠', match: ['study'] },
   { path: 'train', label: 'Train', icon: '🥋', match: ['train', 'journal', 'belts'] },
   { path: 'history', label: 'History', icon: '⏳', match: ['history'] },
