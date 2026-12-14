@@ -37,21 +37,21 @@ export function Journal() {
         {draft && (
           <div class="card">
             <h2>Session</h2>
-            <label class="fl">Date</label>
-            <input type="date" value={draft.date} onInput={e => set('date', (e.target as HTMLInputElement).value)} />
-            <label class="fl">What did you drill?</label>
-            <textarea value={draft.drilled} placeholder="e.g. 3×10 uchikomi o-goshi, nagekomi osoto-gari" onInput={e => set('drilled', (e.target as HTMLTextAreaElement).value)} />
-            <label class="fl">Randori — what worked, what didn't?</label>
-            <textarea value={draft.randori} onInput={e => set('randori', (e.target as HTMLTextAreaElement).value)} />
-            <label class="fl">Coach corrections</label>
-            <textarea value={draft.corrections} placeholder="e.g. hips lower on seoi-nage" onInput={e => set('corrections', (e.target as HTMLTextAreaElement).value)} />
-            <label class="fl">Techniques you worked on</label>
+            <label class="fl" for="j-date">Date</label>
+            <input id="j-date" type="date" value={draft.date} onInput={e => set('date', (e.target as HTMLInputElement).value)} />
+            <label class="fl" for="j-drilled">What did you drill?</label>
+            <textarea id="j-drilled" value={draft.drilled} placeholder="e.g. 3×10 uchikomi o-goshi, nagekomi osoto-gari" onInput={e => set('drilled', (e.target as HTMLTextAreaElement).value)} />
+            <label class="fl" for="j-randori">Randori — what worked, what didn't?</label>
+            <textarea id="j-randori" value={draft.randori} onInput={e => set('randori', (e.target as HTMLTextAreaElement).value)} />
+            <label class="fl" for="j-corr">Coach corrections</label>
+            <textarea id="j-corr" value={draft.corrections} placeholder="e.g. hips lower on seoi-nage" onInput={e => set('corrections', (e.target as HTMLTextAreaElement).value)} />
+            <label class="fl" for="j-tech">Techniques you worked on</label>
             <div class="chips" style="flex-wrap:wrap">
               {draft.techniqueIds.map(id => (
                 <button class="chip on" onClick={() => setDraft({ ...draft, techniqueIds: draft.techniqueIds.filter(x => x !== id) })}>{getTechnique(id)?.name ?? id} ✕</button>
               ))}
             </div>
-            <input type="text" placeholder="Search to add: osoto, seoi…" value={find} onInput={e => setFind((e.target as HTMLInputElement).value)} style="margin-top:6px" />
+            <input id="j-tech" type="text" placeholder="Search to add: osoto, seoi…" value={find} onInput={e => setFind((e.target as HTMLInputElement).value)} style="margin-top:6px" />
             <div class="chips" style="flex-wrap:wrap;margin-top:6px">
               {matches.map(t => <button class="chip" onClick={() => { setDraft({ ...draft, techniqueIds: [...draft.techniqueIds, t.id] }); setFind(''); }}>+ {t.name}</button>)}
             </div>

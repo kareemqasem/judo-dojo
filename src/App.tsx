@@ -8,6 +8,7 @@ import { Belts } from './pages/Belts';
 import { Journal } from './pages/Journal';
 import { History } from './pages/History';
 import { Culture } from './pages/Culture';
+import { Home } from './pages/Home';
 
 export function App() {
   const [page, a, ...rest] = useRoute();
@@ -20,7 +21,8 @@ export function App() {
     case 'culture': view = <Culture />; break;
     case 'belts': view = <Belts />; break;
     case 'terms': view = <Terms />; break;
-    default: view = <Library />;
+    case 'library': view = <Library />; break;
+    default: view = <Home />;
   }
   return <Layout route={page}>{view}</Layout>;
 }

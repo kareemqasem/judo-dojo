@@ -96,10 +96,10 @@ label.fl { display: block; font-size: 13px; font-weight: 700; margin: 8px 0 4px;
 .entry .x { background: none; border: none; color: var(--muted); padding: 4px 8px; cursor: pointer; }
 a.chip { text-decoration: none; }
 
-.timeline { list-style: none; position: relative; padding-left: 64px; display: flex; flex-direction: column; gap: 10px; }
-.timeline::before { content: ''; position: absolute; left: 50px; top: 6px; bottom: 6px; width: 3px; background: var(--red); border-radius: 2px; }
+.timeline { list-style: none; position: relative; padding-left: 70px; display: flex; flex-direction: column; gap: 10px; }
+.timeline::before { content: ''; position: absolute; left: 56px; top: 6px; bottom: 6px; width: 3px; background: var(--red); border-radius: 2px; }
 .timeline li { position: relative; }
-.timeline .yr { position: absolute; left: -64px; top: 10px; width: 46px; text-align: right; font-family: var(--serif); font-weight: 700; font-size: 14px; color: var(--red); }
+.timeline .yr { position: absolute; left: -70px; top: 10px; width: 46px; text-align: right; font-family: var(--serif); font-weight: 700; font-size: 14px; color: var(--red); }
 .timeline li::before { content: ''; position: absolute; left: -19px; top: 13px; width: 11px; height: 11px; border-radius: 50%; background: var(--card); border: 3px solid var(--red); }
 .tl-card { width: 100%; text-align: left; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 10px 12px; color: var(--ink); cursor: pointer; font: inherit; }
 .tl-card b { font-family: var(--serif); font-size: 16px; display: block; }
@@ -107,3 +107,11 @@ a.chip { text-decoration: none; }
 .tl-card p { font-size: 14.5px; line-height: 1.5; margin-top: 6px; }
 .tl-card .why b { display: inline; font-size: 14.5px; font-family: var(--sans); color: var(--red); }
 .tl-card .src { font-size: 12px; color: var(--muted); font-style: italic; }
+
+.home-hdr h1 { font-size: 34px; }
+.tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.tile { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 12px; text-decoration: none; color: var(--ink); display: flex; flex-direction: column; gap: 4px; min-height: 128px; border-top: 3px solid var(--red); }
+.tile .ti { font-size: 26px; }
+.tile b { font-family: var(--serif); font-size: 16px; line-height: 1.2; }
+.tile small { color: var(--muted); font-size: 12.5px; line-height: 1.35; }
+.due { border-color: var(--red); background: #f7e4de; }
