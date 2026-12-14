@@ -3,12 +3,14 @@ import { Layout } from './components/Layout';
 import { Library } from './pages/Library';
 import { TechniqueDetail } from './pages/TechniqueDetail';
 import { Terms } from './pages/Terms';
+import { Study } from './pages/Study';
 
 export function App() {
-  const [page, a] = useRoute();
+  const [page, a, ...rest] = useRoute();
   let view;
   switch (page) {
     case 'technique': view = <TechniqueDetail id={a ?? ''} />; break;
+    case 'study': view = <Study key={location.hash} techniqueId={a === 'technique' ? rest[0] : undefined} />; break;
     case 'terms': view = <Terms />; break;
     default: view = <Library />;
   }

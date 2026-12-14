@@ -65,3 +65,11 @@ label.fl { display: block; font-size: 13px; font-weight: 700; margin: 8px 0 4px;
 .dots i.on { width: 20px; border-radius: 4px; background: var(--red); }
 .gi-pick { display: flex; align-items: center; gap: 6px; padding: 10px 12px 0; font-size: 13px; color: var(--muted); }
 .gi-pick .chip { padding: 3px 10px; font-size: 12px; text-transform: capitalize; }
+
+.qprompt { font-size: 20px; line-height: 1.35; }
+.choices { display: flex; flex-direction: column; gap: 8px; }
+.choice { text-align: left; padding: 14px; font-size: 15.5px; border-radius: var(--radius); border: 1.5px solid var(--line); background: var(--card); color: var(--ink); cursor: pointer; font-family: var(--serif); }
+.choice.right { border-color: #2e7d46; background: #e3f1e5; }
+.choice.wrong { border-color: var(--red); background: #f7dedb; }
+.choice.dim { opacity: .5; }
+.row-btns { display: flex; gap: 8px; }
