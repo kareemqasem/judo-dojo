@@ -2,6 +2,7 @@ import { getTechnique } from '../data/techniques';
 import { GROUP_LABELS, isGroundwork } from '../data/types';
 import { Header } from '../components/Layout';
 import { useStored } from '../lib/useStored';
+import { SchematicViewer } from '../components/SchematicViewer';
 
 export function TechniqueDetail({ id }: { id: string }) {
   const t = getTechnique(id);
@@ -18,7 +19,7 @@ export function TechniqueDetail({ id }: { id: string }) {
         title={t.name}
         sub={<>{t.kanji} · “{t.pronunciation}”<br />{t.meaning}</>} />
       <div class="page">
-        <div id="schematic-slot" />
+        <SchematicViewer techniqueId={t.id} />
         <div class="card">
           <h2>How it works</h2>
           <h3>{labels[0]}</h3><p>{t.keyPoints.kuzushi}</p>
