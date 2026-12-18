@@ -32,13 +32,13 @@ export function Study({ techniqueId }: { techniqueId?: string }) {
             <h2>What do you want to drill?</h2>
             <div class="chips" style="flex-wrap:wrap">
               {([['techniques', 'Techniques'], ['terms', 'Terms'], ['history-culture', 'History & culture']] as const).map(([d, l]) =>
-                <button class={'chip' + (deck === d ? ' on' : '')} onClick={() => setDeck(d)}>{l}</button>)}
+                <button class={'chip' + (deck === d ? ' on' : '')} aria-pressed={deck === d} onClick={() => setDeck(d)}>{l}</button>)}
             </div>
             {deck === 'techniques' && (<>
               <h3>Which techniques</h3>
               <div class="chips" style="flex-wrap:wrap">
                 {(['all', 'gokyo-1', 'gokyo-2', 'gokyo-3', 'gokyo-4', 'gokyo-5', ...GROUPS] as Scope[]).map(s =>
-                  <button class={'chip' + (scope === s ? ' on' : '')} onClick={() => setScope(s)}>
+                  <button class={'chip' + (scope === s ? ' on' : '')} aria-pressed={scope === s} onClick={() => setScope(s)}>
                     {s === 'all' ? 'All' : s.startsWith('gokyo-') ? 'Gokyo ' + s.slice(6) : GROUP_LABELS[s as Group].split(' · ')[0]}
                   </button>)}
               </div>

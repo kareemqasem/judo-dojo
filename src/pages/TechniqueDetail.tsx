@@ -19,7 +19,7 @@ export function TechniqueDetail({ id }: { id: string }) {
         title={t.name}
         sub={<>{t.kanji} · “{t.pronunciation}”<br />{t.meaning}</>} />
       <div class="page">
-        <SchematicViewer techniqueId={t.id} />
+        <SchematicViewer techniqueId={t.id} name={t.name} />
         <div class="card">
           <h2>How it works</h2>
           <h3>{labels[0]}</h3><p>{t.keyPoints.kuzushi}</p>
@@ -33,10 +33,10 @@ export function TechniqueDetail({ id }: { id: string }) {
         </div>
         <a class="btn" href={'#/study/technique/' + t.id}>Quiz me on this</a>
         <div class="card">
-          <h2>My notes</h2>
-          <textarea placeholder="What coach told you, what works for you…" value={notes} onInput={e => setNotes((e.target as HTMLTextAreaElement).value)} />
-          <label class="fl">Video link</label>
-          <input type="url" placeholder="https://…" value={video} onInput={e => setVideo((e.target as HTMLInputElement).value)} />
+          <h2><label for="tech-notes">My notes</label></h2>
+          <textarea id="tech-notes" placeholder="What coach told you, what works for you…" value={notes} onInput={e => setNotes((e.target as HTMLTextAreaElement).value)} />
+          <label class="fl" for="tech-video">Video link</label>
+          <input id="tech-video" type="url" placeholder="https://…" value={video} onInput={e => setVideo((e.target as HTMLInputElement).value)} />
           {safeVideo && <a href={safeVideo} target="_blank" rel="noopener noreferrer" style="display:inline-block;margin-top:8px;color:var(--red)">▶ Watch video</a>}
         </div>
       </div>
