@@ -50,10 +50,10 @@ export function ArrowMark({ a, color = RED }: { a: Arrow; color?: string }) {
   );
 }
 
-export function FeetView({ m, gi }: { m: FeetMap; gi: GiColor }) {
+export function FeetView({ m, gi, label = "Footwork map, seen from above" }: { m: FeetMap; gi: GiColor; label?: string }) {
   const tori = GI[gi], uke = GI[ukeGi(gi)];
   return (
-    <svg viewBox="0 0 200 200" role="img" aria-label="Footwork map, seen from above">
+    <svg viewBox="0 0 200 200" role="img" aria-label={label}>
       <rect width="200" height="200" fill="#f3ead8" />
       {[40, 80, 120, 160].map(i => <g><line x1={i} y1={0} x2={i} y2={200} stroke="#e3d6bb" /><line x1={0} y1={i} x2={200} y2={i} stroke="#e3d6bb" /></g>)}
       <text x={100} y={13} text-anchor="middle" font-size={9} fill="#7a6650">uke's back ↑</text>

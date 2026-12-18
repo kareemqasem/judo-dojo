@@ -85,7 +85,7 @@ export function Library() {
                   <div class="bar"><i style={{ width: pct + '%', background: b.color === '#ffffff' ? 'var(--red)' : b.color }} /></div>
                   {isOpen && groupBeltItems(b).map(g => (
                     <div class="belt-group">
-                      <h3>{g.label}</h3>
+                      <h2 class="group-h">{g.label}</h2>
                       <div class="list">{g.ids.map(id => <Row id={id} />)}</div>
                     </div>
                   ))}

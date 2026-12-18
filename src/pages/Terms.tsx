@@ -12,10 +12,10 @@ export function Terms() {
     <>
       <Header back="home" crumb="Learn" title="Terms Dictionary" sub={`${terms.length} words every judoka should know`} />
       <div class="page">
-        <input class="search" type="search" placeholder="Search: matte, bow, ippon…" value={q} onInput={e => setQ((e.target as HTMLInputElement).value)} />
+        <input class="search" type="search" aria-label="Search terms" placeholder="Search: matte, bow, ippon…" value={q} onInput={e => setQ((e.target as HTMLInputElement).value)} />
         <div class="chips">
           {(['all', ...TERM_CATEGORIES] as const).map(c => (
-            <button class={'chip' + (cat === c ? ' on' : '')} onClick={() => setCat(c)}>{c === 'all' ? 'All' : TERM_CATEGORY_LABEL[c]}</button>
+            <button class={'chip' + (cat === c ? ' on' : '')} aria-pressed={cat === c} onClick={() => setCat(c)}>{c === 'all' ? 'All' : TERM_CATEGORY_LABEL[c]}</button>
           ))}
         </div>
         {items.length === 0 ? <div class="empty">No term matches “{q}”.</div> : (

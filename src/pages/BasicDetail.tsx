@@ -16,7 +16,7 @@ export function BasicDetail({ id }: { id: string }) {
       <div class="page">
         <p class="lead">{b.summary}</p>
         {b.safety && <div class="card safety"><b>⚠ Safety</b> {b.safety}</div>}
-        <StepViewer steps={b.steps} />
+        <StepViewer name={b.name} steps={b.steps} />
         <button class={'btn' + (practised ? ' ghost' : '')} aria-pressed={practised} onClick={() => toggle(id)}>
           {practised ? '✓ Practised — tap to undo' : 'Mark as practised'}
         </button>
