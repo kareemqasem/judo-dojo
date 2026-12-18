@@ -10,6 +10,8 @@ import { History } from './pages/History';
 import { Culture } from './pages/Culture';
 import { Home } from './pages/Home';
 import { Settings } from './pages/Settings';
+import { BasicDetail } from './pages/BasicDetail';
+import { WhitePath } from './pages/WhitePath';
 import { ErrorBoundary } from './components/ErrorBoundary';
 
 export function App() {
@@ -24,6 +26,8 @@ export function App() {
     case 'belts': view = <Belts />; break;
     case 'terms': view = <Terms />; break;
     case 'settings': view = <Settings />; break;
+    case 'basic': view = <BasicDetail key={a} id={a ?? ''} />; break;
+    case 'path': view = <WhitePath />; break;
     case 'library': view = <Library />; break;
     default: view = <Home />;
   }

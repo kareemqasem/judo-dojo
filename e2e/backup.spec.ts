@@ -17,7 +17,8 @@ test('backup then restore brings the journal back', async ({ page }) => {
   await page.evaluate(() => localStorage.clear());
   await page.reload();
   await page.getByLabel(/Restore from a backup file/).setInputFiles(file);
-  await page.getByRole('button', { name: /Yes, replace/ }).click();
+  await Promise.all([page.waitForEvent('load'), page.getByRole('button', { name: /Yes, replace/ }).click()]);
+  await expect(page.getByText('Osu, consigliere.')).toBeVisible();
   await page.goto('/#/train');
   await expect(page.getByText('backup test session')).toBeVisible();
 });

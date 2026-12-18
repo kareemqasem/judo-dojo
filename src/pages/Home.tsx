@@ -3,7 +3,7 @@ import { techniques } from '../data/techniques';
 import { terms } from '../data/terms';
 
 const TILES = [
-  { href: '#/library', icon: '🥋', title: 'Technique Library', sub: `${techniques.length} techniques · swipe-through schematics` },
+  { href: '#/library', icon: '🥋', title: 'Technique Library', sub: `Basics first, grouped by belt · ${techniques.length} techniques` },
   { href: '#/terms', icon: '📜', title: 'Terms Dictionary', sub: `${terms.length} words: dojo, referee, etiquette` },
   { href: '#/study', icon: '🧠', title: 'Flashcards & Quiz', sub: 'Spaced repetition — learn it for good' },
   { href: '#/belts', icon: '🎌', title: 'Belt Tracker', sub: 'What you need for your next grading' },
