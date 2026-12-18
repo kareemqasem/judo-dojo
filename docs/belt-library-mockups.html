@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Library by belt — mockups</title>
+<style>
+  :root { --wood:#3b2516; --paper:#f3ead8; --card:#fbf5e8; --line:#d9c6a3; --red:#b3261e; --ink:#2a1d14; --muted:#7a6650; --serif: Georgia, 'Times New Roman', serif; --sans: system-ui, -apple-system, 'Segoe UI', sans-serif; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: var(--sans); background: #e4ded2; color: var(--ink); padding: 28px 14px 60px; }
+  h1.top { text-align: center; font-family: var(--serif); font-size: 26px; }
+  .sub { text-align: center; color: #5d5246; font-size: 14px; margin: 6px auto 26px; max-width: 760px; line-height: 1.5; }
+  .row { display: flex; flex-wrap: wrap; gap: 30px; justify-content: center; align-items: flex-start; }
+  .opt { display: flex; flex-direction: column; align-items: center; gap: 10px; width: 330px; }
+  .lab { font-family: var(--serif); font-weight: 700; font-size: 17px; text-align: center; }
+  .lab small { display: block; font-family: var(--sans); font-weight: 400; font-size: 13px; color: #5d5246; margin-top: 3px; line-height: 1.4; }
+  .phone { width: 320px; height: 680px; border: 10px solid #111; border-radius: 36px; overflow: hidden; background: var(--paper); display: flex; flex-direction: column; box-shadow: 0 16px 36px rgba(0,0,0,.25); }
+  .hdr { background: var(--wood); color: var(--paper); padding: 14px 16px 12px; border-bottom: 4px solid var(--red); }
+  .hdr .back { color: #f0b9a4; font-size: 13px; }
+  .hdr .crumb { font-size: 10px; letter-spacing: .12em; text-transform: uppercase; opacity: .75; font-family: var(--serif); margin-top: 4px; }
+  .hdr h2 { font-family: var(--serif); font-size: 24px; line-height: 1.15; margin-top: 2px; }
+  .hdr .hs { font-family: var(--serif); font-size: 13px; opacity: .9; margin-top: 3px; }
+  .body > * { flex: none; }
+  .body { flex: 1; overflow: hidden; padding: 10px 12px; display: flex; flex-direction: column; gap: 9px; }
+  .nav { display: flex; justify-content: space-around; background: var(--wood); padding: 7px 4px 10px; font-family: var(--serif); font-size: 10px; color: var(--paper); }
+  .nav div { display: flex; flex-direction: column; align-items: center; opacity: .6; } .nav div.on { opacity: 1; color: #f0b9a4; font-weight: 700; }
+  .nav span { font-size: 17px; }
+
+  .mybelt { display: flex; align-items: center; gap: 8px; background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; font-size: 13px; }
+  .obi { width: 34px; height: 12px; border-radius: 2px; border: 1px solid rgba(0,0,0,.35); flex: none; position: relative; }
+  .obi::after { content: ''; position: absolute; left: 13px; top: -3px; width: 6px; height: 16px; background: inherit; border: 1px solid rgba(0,0,0,.35); border-radius: 1px; }
+  .mybelt b { font-family: var(--serif); }
+  .mybelt .chg { margin-left: auto; color: var(--red); font-size: 12px; }
+  .sec { border-radius: 6px; overflow: hidden; border: 1px solid var(--line); background: var(--card); }
+  .sec-h { display: flex; align-items: center; gap: 8px; padding: 9px 10px; font-family: var(--serif); font-weight: 700; font-size: 15px; }
+  .sec-h .pct { margin-left: auto; font-family: var(--sans); font-weight: 400; color: var(--muted); font-size: 12px; }
+  .sec-h .here { background: var(--red); color: var(--card); font-family: var(--sans); font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 999px; letter-spacing: .04em; }
+  .grp { font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--red); font-weight: 700; padding: 6px 10px 3px; border-top: 1px dashed var(--line); }
+  .it { display: flex; align-items: center; gap: 9px; padding: 6px 10px; font-size: 13.5px; }
+  .it b { font-family: var(--serif); font-size: 14.5px; display: block; }
+  .it small { color: var(--muted); font-size: 11.5px; }
+  .tick { width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid var(--line); flex: none; display: grid; place-items: center; font-size: 11px; color: #fff; }
+  .tick.done { background: #2e7d46; border-color: #2e7d46; }
+  .it .go { margin-left: auto; color: var(--muted); }
+  .closed .sec-h { opacity: .8; }
+
+  .path { display: flex; flex-direction: column; }
+  .step { display: flex; gap: 10px; position: relative; padding-bottom: 8px; }
+  .step::before { content: ''; position: absolute; left: 13px; top: 28px; bottom: 0; width: 2px; background: var(--line); }
+  .step:last-child::before { display: none; }
+  .num { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-family: var(--serif); font-weight: 700; font-size: 13px; background: var(--card); border: 2px solid var(--line); flex: none; z-index: 1; }
+  .num.done { background: #2e7d46; border-color: #2e7d46; color: #fff; }
+  .num.now { background: var(--red); border-color: var(--red); color: #fff; }
+  .scard { flex: 1; background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 7px 9px; }
+  .scard.now { border: 1.5px solid var(--red); }
+  .scard b { font-family: var(--serif); font-size: 14px; display: block; }
+  .scard small { color: var(--muted); font-size: 11.5px; line-height: 1.35; display: block; }
+  .scard .tag { font-size: 10px; color: var(--red); font-weight: 700; letter-spacing: .05em; text-transform: uppercase; }
+  .prog { height: 6px; background: #eadfc6; border-radius: 3px; overflow: hidden; } .prog i { display: block; height: 100%; width: 25%; background: var(--red); }
+
+  .pill { background: var(--red); color: var(--card); padding: 2px 9px; border-radius: 999px; font-size: 10px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+  .ph { display: flex; justify-content: space-between; align-items: center; font-family: var(--serif); font-size: 12px; color: var(--muted); }
+  .fig { width: 100%; display: block; border: 1px solid var(--line); border-radius: 6px; margin-top: 6px; }
+  .cap { font-family: var(--serif); font-size: 13.5px; line-height: 1.4; margin-top: 7px; }
+  .checks { background: #f6eedc; border-radius: 6px; padding: 8px 10px; list-style: none; font-size: 12.5px; line-height: 1.4; display: flex; flex-direction: column; gap: 4px; }
+  .checks li::before { content: '✓ '; color: #2e7d46; font-weight: 800; }
+  .warn { font-size: 12px; background: #f7e4de; border-left: 3px solid var(--red); padding: 6px 8px; border-radius: 4px; line-height: 1.4; }
+  .dots { display: flex; gap: 5px; justify-content: center; } .dots i { width: 7px; height: 7px; border-radius: 50%; background: var(--line); } .dots i.on { width: 18px; border-radius: 4px; background: var(--red); }
+  .btn { background: var(--red); color: var(--card); text-align: center; padding: 10px; border-radius: 6px; font-family: var(--serif); font-weight: 700; font-size: 14px; }
+</style>
+</head>
+<body>
+<h1 class="top">Technique Library by belt, consigliere</h1>
+<p class="sub">You're a white belt, so the library opens on <b>your</b> belt: foundations first (how to stand, grip, move and fall), then your first throws and holds. Higher belts stay below, ready when you get there.</p>
+
+<div class="row">
+  <!-- 1. Library by belt -->
+  <div class="opt">
+    <div class="lab">1 · Library, grouped by belt<small>Your belt is open at the top, and you can see what's next</small></div>
+    <div class="phone">
+      <div class="hdr"><div class="back">‹ Back</div><div class="crumb">Learn</div><h2>Technique Library</h2><div class="hs">Grouped by belt · search still works</div></div>
+      <div class="body">
+        <div class="mybelt"><span class="obi" style="background:#fff"></span><span>My belt: <b>White</b></span><span class="chg">Change</span></div>
+        <div class="sec">
+          <div class="sec-h"><span class="obi" style="background:#fff"></span>White belt <span class="here">YOU ARE HERE</span><span class="pct">3 / 14</span></div>
+          <div class="grp">Foundations</div>
+          <div class="it"><span class="tick done">✓</span><div><b>Rei · the bow</b><small>Dojo etiquette</small></div><span class="go">›</span></div>
+          <div class="it"><span class="tick done">✓</span><div><b>Shizentai</b><small>Natural posture</small></div><span class="go">›</span></div>
+          <div class="it"><span class="tick done">✓</span><div><b>Kumikata</b><small>Basic grip: sleeve &amp; lapel</small></div><span class="go">›</span></div>
+          <div class="it"><span class="tick"></span><div><b>Tsugi-ashi</b><small>Sliding footwork</small></div><span class="go">›</span></div>
+          <div class="grp">Ukemi · breakfalls</div>
+          <div class="it"><span class="tick"></span><div><b>Ushiro-ukemi</b><small>Backward breakfall</small></div><span class="go">›</span></div>
+          <div class="it"><span class="tick"></span><div><b>Yoko-ukemi</b><small>Side breakfall</small></div><span class="go">›</span></div>
+          <div class="it" style="opacity:.55"><span class="tick"></span><div><b>+ 8 more</b><small>Forward fall, roll, first throws &amp; holds</small></div></div>
+        </div>
+        <div class="sec closed"><div class="sec-h"><span class="obi" style="background:#e8c21c"></span>Yellow belt<span class="pct">Next · 11</span></div></div>
+        <div class="sec closed"><div class="sec-h"><span class="obi" style="background:#e3802a"></span>Orange belt<span class="pct">10</span></div></div>
+        <div class="sec closed"><div class="sec-h"><span class="obi" style="background:#3f8f4a"></span>Green belt<span class="pct">11</span></div></div>
+      </div>
+      <div class="nav"><div class="on"><span>📖</span>Learn</div><div><span>🧠</span>Study</div><div><span>🥋</span>Train</div><div><span>⏳</span>History</div></div>
+    </div>
+  </div>
+
+  <!-- 2. White belt path -->
+  <div class="opt">
+    <div class="lab">2 · White belt path<small>A guided order to learn your basics, one step at a time</small></div>
+    <div class="phone">
+      <div class="hdr"><div class="back">‹ Library</div><div class="crumb">White belt</div><h2>Your first steps</h2><div class="hs">Learn in this order: each one builds on the last</div></div>
+      <div class="body">
+        <div class="prog"><i></i></div>
+        <div class="path">
+          <div class="step"><span class="num done">✓</span><div class="scard"><span class="tag">Etiquette</span><b>Rei · bowing in</b><small>Bow entering the dojo, stepping on the mat and to your partner.</small></div></div>
+          <div class="step"><span class="num done">✓</span><div class="scard"><span class="tag">Posture</span><b>Shizentai &amp; jigotai</b><small>Natural stance and defensive stance.</small></div></div>
+          <div class="step"><span class="num done">✓</span><div class="scard"><span class="tag">Grip</span><b>Kumikata</b><small>Right hand on lapel, left on sleeve.</small></div></div>
+          <div class="step"><span class="num now">4</span><div class="scard now"><span class="tag">Footwork · today</span><b>Tsugi-ashi &amp; tai-sabaki</b><small>Slide your feet, never cross them. Turn your body as one unit.</small></div></div>
+          <div class="step"><span class="num">5</span><div class="scard"><span class="tag">Ukemi</span><b>Ushiro, yoko &amp; mae-ukemi</b><small>Back, side and front breakfalls.</small></div></div>
+          <div class="step"><span class="num">6</span><div class="scard"><span class="tag">Ukemi</span><b>Zenpō-kaiten-ukemi</b><small>Forward rolling breakfall.</small></div></div>
+          <div class="step"><span class="num">7</span><div class="scard"><span class="tag">Principle</span><b>Kuzushi</b><small>Breaking balance in 8 directions.</small></div></div>
+          <div class="step"><span class="num">8</span><div class="scard"><span class="tag">First throws &amp; hold</span><b>O-goshi · Osoto-gari · Kesa-gatame</b><small>The classic first techniques before yellow belt.</small></div></div>
+        </div>
+      </div>
+      <div class="nav"><div class="on"><span>📖</span>Learn</div><div><span>🧠</span>Study</div><div><span>🥋</span>Train</div><div><span>⏳</span>History</div></div>
+    </div>
+  </div>
+
+  <!-- 3. Basic drill card -->
+  <div class="opt">
+    <div class="lab">3 · A basic, step by step<small>The same swipe coach-card as your throws, now for breakfalls and footwork</small></div>
+    <div class="phone">
+      <div class="hdr"><div class="back">‹ White belt</div><div class="crumb">Ukemi · White belt · step 5</div><h2>Ushiro-ukemi</h2><div class="hs">後受身 · Backward breakfall</div></div>
+      <div class="body">
+        <div class="ph"><span class="pill">3 · Slap the mat</span><span>3 / 4 · faded = where you started</span></div>
+        <svg class="fig" id="ukemi" viewBox="10 40 185 120"></svg>
+        <p class="cap">As your back rounds onto the mat, slap with both arms at about 45° from your body, palms down. Chin stays tucked.</p>
+        <ul class="checks">
+          <li>Chin on chest: look at your belt</li>
+          <li>Arms hit at 45°, palms flat</li>
+          <li>Roll on a round back, not flat</li>
+        </ul>
+        <div class="warn"><b>Safety:</b> start from sitting, then crouching, then standing. Never let your head touch the mat.</div>
+        <div class="dots"><i></i><i></i><i class="on"></i><i></i></div>
+        <div class="btn">✓ Mark as practised</div>
+      </div>
+      <div class="nav"><div class="on"><span>📖</span>Learn</div><div><span>🧠</span>Study</div><div><span>🥋</span>Train</div><div><span>⏳</span>History</div></div>
+    </div>
+  </div>
+</div>
+
+<script>
+{
+  const NS = 'http://www.w3.org/2000/svg';
+  const el = (t, a, p) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); p.append(e); return e; };
+  const limb = (g, pts, fill, w) => { const d = 'M' + pts.map(p => p.join(',')).join(' L');
+    el('path', { d, stroke: '#1b1f27', 'stroke-width': w + 3, fill: 'none', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, g);
+    el('path', { d, stroke: fill, 'stroke-width': w, fill: 'none', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, g); };
+  const s = document.getElementById('ukemi');
+  el('rect', { x: 0, y: 0, width: 200, height: 170, fill: '#faf6ec' }, s);
+  el('rect', { x: 0, y: 150, width: 200, height: 20, fill: '#e7d6b1' }, s);
+  // ghost of the crouch start
+  const ghost = el('g', { opacity: .14 }, s);
+  const gp = { head: [166, 78], neck: [162, 90], hip: [156, 122], nK: [174, 116], nF: [168, 150], fK: [170, 120], fF: [164, 150], nE: [176, 102], nH: [188, 96], fE: [172, 104], fH: [184, 100] };
+  limb(ghost, [gp.hip, gp.fK, gp.fF], '#1a1a1a', 10); limb(ghost, [gp.neck, gp.hip], '#1a1a1a', 17); limb(ghost, [gp.hip, gp.nK, gp.nF], '#1a1a1a', 11); limb(ghost, [gp.neck, gp.nE, gp.nH], '#1a1a1a', 8);
+  el('circle', { cx: gp.head[0], cy: gp.head[1], r: 10, fill: '#1a1a1a' }, ghost);
+  // rolling back, slapping
+  const p = { head: [62, 128], neck: [74, 134], hip: [104, 140], nK: [120, 112], nF: [138, 102], fK: [116, 116], fF: [134, 108], nE: [80, 146], nH: [96, 150], fE: [76, 148], fH: [90, 151] };
+  const g = el('g', {}, s);
+  limb(g, [p.neck, p.fE, p.fH], '#6b6f76', 8); limb(g, [p.hip, p.fK, p.fF], '#6b6f76', 10);
+  limb(g, [p.neck, p.hip], '#1a1a1a', 17);
+  el('line', { x1: p.hip[0] - 6, y1: p.hip[1] - 9, x2: p.hip[0] + 4, y2: p.hip[1] + 6, stroke: '#ffffff', 'stroke-width': 4 }, g);
+  limb(g, [p.hip, p.nK, p.nF], '#1a1a1a', 11); limb(g, [p.neck, p.nE, p.nH], '#1a1a1a', 8);
+  el('circle', { cx: p.head[0], cy: p.head[1], r: 10, fill: '#e9c29c', stroke: '#1b1f27', 'stroke-width': 2 }, g);
+  el('path', { d: `M${p.head[0] - 7},${p.head[1] - 7} A10 10 0 0 0 ${p.head[0] - 9},${p.head[1] + 5} Z`, fill: '#2b2118' }, g);
+  // slap burst + arrows
+  for (const [x1, y1, x2, y2] of [[96, 152, 90, 160], [100, 150, 108, 158], [92, 151, 82, 156]]) el('line', { x1, y1, x2, y2, stroke: '#b3261e', 'stroke-width': 2, 'stroke-linecap': 'round' }, s);
+  el('path', { d: 'M150,92 C132,96 116,112 110,128', fill: 'none', stroke: '#b3261e', 'stroke-width': 3, 'stroke-dasharray': '5 4' }, s);
+  el('polygon', { points: '106,134 103,122 113,125', fill: '#b3261e' }, s);
+  const t1 = el('text', { x: 26, y: 112, 'font-size': 9, 'font-weight': 700, fill: '#b3261e', 'font-family': 'system-ui' }, s); t1.textContent = 'chin tucked';
+  el('line', { x1: 50, y1: 114, x2: 60, y2: 122, stroke: '#b3261e', 'stroke-width': 1.5 }, s);
+  const t2 = el('text', { x: 112, y: 160, 'font-size': 9, 'font-weight': 700, fill: '#b3261e', 'font-family': 'system-ui' }, s); t2.textContent = 'slap!';
+  const t3 = el('text', { x: 118, y: 86, 'font-size': 9, 'font-weight': 700, fill: '#b3261e', 'font-family': 'system-ui' }, s); t3.textContent = 'roll back';
+}
+</script>
+</body>
+</html>
