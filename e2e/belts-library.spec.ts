@@ -4,7 +4,7 @@ test('library opens on my belt (white) with basics first', async ({ page }) => {
   await page.goto('/#/library');
   const white = page.locator('.belt.mine');
   await expect(white).toContainText('White');
-  await expect(white.locator('h3').first()).toHaveText('Foundations');
+  await expect(white.locator('.group-h').first()).toHaveText('Foundations');
   await expect(white.locator('.row').first()).toContainText('Rei');
   await expect(page.getByRole('link', { name: /White belt path — step 1 of 8/ })).toBeVisible();
 });

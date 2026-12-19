@@ -15,9 +15,9 @@ test('library search → detail → swipe schematic', async ({ page }) => {
   await expect(page.getByRole('heading', { name: 'Ōsoto-gari' })).toBeVisible();
   await expect(page.locator('.schem-frame').first().getByText('1 / 5')).toBeVisible();
   await page.locator('.schem-track').evaluate(el => { el.scrollLeft = el.clientWidth; });
-  await expect(page.locator('.dots i').nth(1)).toHaveClass(/on/);
+  await expect(page.getByRole('button', { name: 'Go to step 2' })).toHaveAttribute('aria-current', 'step');
   await page.getByRole('button', { name: 'Next step' }).click();
-  await expect(page.locator('.dots i').nth(2)).toHaveClass(/on/);
+  await expect(page.getByRole('button', { name: 'Go to step 3' })).toHaveAttribute('aria-current', 'step');
 });
 
 test('study: answer one question', async ({ page }) => {
