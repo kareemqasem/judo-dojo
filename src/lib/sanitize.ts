@@ -16,7 +16,11 @@ export function cleanEntries(raw: unknown): Entry[] {
 export function cleanBelts(raw: unknown): Belt[] {
   if (!Array.isArray(raw) || raw.length === 0) return defaultSyllabus;
   const ok = raw.every(b => isObj(b) && str(b.id) && str(b.name) && str(b.color) && Array.isArray(b.requirements) && (b.requirements as unknown[]).every(str));
-  return ok ? (raw as Belt[]) : defaultSyllabus;
+  if (!ok) return defaultSyllabus;
+  // A colour goes into style.background, so only a plain hex colour may pass (never url(...) or extra CSS).
+  return (raw as Belt[]).map(b => (HEX.test(b.color) ? b : { ...b, color: '#cccccc' }));
 }
+
+const HEX = /^#[0-9a-fA-F]{3,8}$/;
 
 export const cleanGi = (raw: unknown): GiColor => (raw === 'white' || raw === 'blue' || raw === 'black' ? raw : 'black');

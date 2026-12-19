@@ -3,6 +3,9 @@ import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 
 const axeSrc = readFileSync(createRequire(import.meta.url).resolve('axe-core/axe.min.js'), 'utf8');
+// The app's Content Security Policy blocks injected scripts (as it should), so the scanner needs to bypass it.
+test.use({ bypassCSP: true });
+
 const PAGES = ['', '#/library', '#/path', '#/basic/rei', '#/basic/tsugi-ashi', '#/technique/osoto-gari', '#/terms', '#/study', '#/train', '#/belts', '#/history', '#/culture', '#/settings'];
 
 for (const h of PAGES) {
